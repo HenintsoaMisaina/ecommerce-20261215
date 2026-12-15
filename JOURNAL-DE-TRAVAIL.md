@@ -53,7 +53,7 @@ Une entrée par séance de travail et par personne. Écrire l'entrée au moment 
 |---|---|---|---|---|---|---|---|---|
 | *Exemple* 15/12/2026 | 08:30 | 09:10 | Prénom NOM | 1 | Création de `categorie`, fonction `liste_categories()`, menu en boucle | `sql/schema.sql`, `app/models/categorie.php`, `app/views/partials/header.php` | `a1b2c3d` | OK |
 | 15/12/2026 | 15:10 | | | | | | | |
-| | | | | | | | | |
+| 15/12/2026 | 15:50 | | | | | | | |
 | | | | | | | | | |
 
 ---
@@ -66,7 +66,7 @@ Un bloc par prompt. Copier le modèle.
 
 ### Prompt n° 1
 
-- **Date et heure :**
+- **Date et heure :** 15:50
 - **Auteur :** Walker Razafimandimby
 - **Outil et modèle :** Gemini
 - **Étape concernée :** Etape 1: catégories
@@ -85,9 +85,9 @@ Qu est ce qu on met dans data/shop.db dans un projet flight et qu est ce qu on m
 **Utilisation de la réponse :** `utilisée telle quelle` / `utilisée après modification` / `rejetée`
 
 - **Modifications faites par l'étudiant et raison :**
-- **Vérification :** comment la réponse a été testée (exécution, test dans le navigateur, lecture du code)
-- **Fichier(s) et commit concernés :**
-- **Explication personnelle :** expliquer en 2 phrases le fonctionnement du code obtenu, avec les mots de l'étudiant
+- **Vérification :** exécution
+- **Fichier(s) et commit concernés :** shop.db et schema.sql
+- **Explication personnelle :** schema.sql permet d'initialiser la vraie base de donnée de sqlite
 
 ### Prompt n° 2
 
@@ -124,13 +124,37 @@ c'est quoi l'objectif de la fonciton page
     La signature
     string $vue : le nom de la vue du contenu ('home', 'produits', 'fiche'). Obligatoire.
     array $donnees = [] : les variables à envoyer à cette vue. Optionnel, vide par défaut.
-**Utilisation de la réponse :** 
-aide a la conception de layout et de l'écriture de la fonction page
+**Utilisation de la réponse :**` utilisée telle quelle`
 
 - **Modifications faites par l'étudiant et raison :** 
 - **Vérification :**
 - **Fichier(s) et commit concernés :** layout.php , routes.php 
 - **Explication personnelle :** ça a été un peu difficle de comprendre comment le layout fonctionner 
+
+### Prompt n° 3
+
+- **Date et heure :** 16:10
+- **Auteur :** Walker Razafimandimby
+- **Outil et modèle :** Gemini
+- **Étape concernée :** Etape 1: catégories
+- **Objectif visé :** Utilisation de la base de donnée db dans les controllers, signification de PDO
+
+**Prompt envoyé :**
+
+```text
+C'est quoi le PDO dans les models dans Flight PHP, quand faire use PDO et quand declarer $db en attribut de classe
+```
+
+**Réponse de l'IA (résumé en 2 à 5 lignes) :**
+
+> PDO est une extension pour PHP Flight qui permet d'utiliser les base de données et d'y acceder
+
+**Utilisation de la réponse :** `utilisée telle quelle`
+
+- **Modifications faites par l'étudiant et raison :** création de catégories.php
+- **Vérification :** lecture de code
+- **Fichier(s) et commit concernés :** categories.php
+- **Explication personnelle :** PDO sert à donner acces à la base de données
 
 *(ajouter autant de blocs que nécessaire)*
 
