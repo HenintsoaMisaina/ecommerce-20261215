@@ -91,27 +91,46 @@ Qu est ce qu on met dans data/shop.db dans un projet flight et qu est ce qu on m
 
 ### Prompt n° 2
 
-- **Date et heure :**
-- **Auteur :**
-- **Outil et modèle :**
-- **Étape concernée :**
-- **Objectif visé :**
+- **Date et heure :** 15:30
+- **Auteur :** HenintsoaMisaina
+- **Outil et modèle :** Claude
+- **Étape concernée :** Etape 0
+- **Objectif visé :** Comment faire le layout , et c'est quoi l'objectif de la fonciton page
 
 **Prompt envoyé :**
 
 ```text
+c'est quoi la logique derriere le layout et comment le faire ?
+c'est quoi l'objectif de la fonciton page
 ```
 
 **Réponse de l'IA (résumé) :**
 
-> ...
+    La logique : un gabarit avec des trous
 
-**Utilisation de la réponse :**
+    Dans un site, toutes les pages partagent la même coque (head, CSS, preloader, menu, footer, scripts). Seul le milieu change. Le layout, c'est cette coque écrite une seule fois, avec des emplacements vides à remplir :
 
-- **Modifications faites par l'étudiant et raison :**
+    layout.php
+    ┌───────────────────────────┐
+    │ <head> CSS, titre </head> │  ← identique partout
+    │ preloader                 │
+    │ <?= $header ?>            │  ← trou 1
+    │ <?= $contenu ?>           │  ← trou 2 (change à chaque page)
+    │ <?= $footer ?>            │  ← trou 3
+    │ <script> ... </script>    │  ← identique partout
+
+
+    $page est une fonction qui assemble une page complète. Tu lui donnes ce qui change (la vue, les données, le titre) et elle s'occupe de tout ce qui est commun (header, footer, layout).
+    La signature
+    string $vue : le nom de la vue du contenu ('home', 'produits', 'fiche'). Obligatoire.
+    array $donnees = [] : les variables à envoyer à cette vue. Optionnel, vide par défaut.
+**Utilisation de la réponse :** 
+aide a la conception de layout et de l'écriture de la fonction page
+
+- **Modifications faites par l'étudiant et raison :** 
 - **Vérification :**
-- **Fichier(s) et commit concernés :**
-- **Explication personnelle :**
+- **Fichier(s) et commit concernés :** layout.php , routes.php 
+- **Explication personnelle :** ça a été un peu difficle de comprendre comment le layout fonctionner 
 
 *(ajouter autant de blocs que nécessaire)*
 
