@@ -67,20 +67,20 @@ Un bloc par prompt. Copier le modèle.
 ### Prompt n° 1
 
 - **Date et heure :**
-- **Auteur :** Prénom NOM
-- **Outil et modèle :** (exemple : Claude Sonnet, ChatGPT, GitHub Copilot)
-- **Étape concernée :**
-- **Objectif visé :**
+- **Auteur :** Walker Razafimandimby
+- **Outil et modèle :** Gemini
+- **Étape concernée :** Etape 1: catégories
+- **Objectif visé :** Comment utiliser les fichiers .sql et .db, et savoir les différencier
 
 **Prompt envoyé :**
 
 ```text
-(coller ici le prompt complet)
+Qu est ce qu on met dans data/shop.db dans un projet flight et qu est ce qu on met dans un schema.sql, je suis sur sqlite
 ```
 
 **Réponse de l'IA (résumé en 2 à 5 lignes) :**
 
-> ...
+> schema.sql est un script SQL qui définit la structure de la base de données, shop.db est le fichier de base de donnée lui même
 
 **Utilisation de la réponse :** `utilisée telle quelle` / `utilisée après modification` / `rejetée`
 
