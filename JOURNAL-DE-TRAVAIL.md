@@ -52,8 +52,8 @@ Une entrée par séance de travail et par personne. Écrire l'entrée au moment 
 | Date | Début | Fin | Auteur | Étape | Travail réalisé | Fichiers touchés | Commit(s) | Résultat (OK, partiel, bloqué) |
 |---|---|---|---|---|---|---|---|---|
 | *Exemple* 15/12/2026 | 08:30 | 09:10 | Prénom NOM | 1 | Création de `categorie`, fonction `liste_categories()`, menu en boucle | `sql/schema.sql`, `app/models/categorie.php`, `app/views/partials/header.php` | `a1b2c3d` | OK |
-| 15/12/2026 | 15:10 | | | | | | | |
-| 15/12/2026 | 15:50 | | | | | | | |
+| 15/12/2026 | 15:10 | | Henintsoa Misaina | 0 | Initalisation de l'espace de travail | app/views/*, app/config, app/middlewares | 7225e158eece83e45efdbbb0f88591957885ab91, 40ef38180fb8eebfadeda5e8bbfc3fcbcb329a4a | bloqué |
+| 15/12/2026 | 15:50 |  | Walker Razafimandimby | 1 |Création de la base de donnée, catégories, fonction liste_categories() | app/models/categories.php, data/*, shop.db | 51161433862891df4844575bbf7537a84c3874a1, 51161433862891df4844575bbf7537a84c3874a1 | partiel |  
 | | | | | | | | | |
 
 ---
