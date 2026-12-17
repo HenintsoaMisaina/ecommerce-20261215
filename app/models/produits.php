@@ -12,6 +12,11 @@ class produits
         $this->db = $db;
     }
 
+    public function liste_produits(): array
+    {
+        return $this->db->query('SELECT p.id , p.nom , p.prix , p.description , p.note, p.photo , p.categorie_id , c.nom as nom_categorie FROM produit p JOIN categorie c ON c.id=p.categorie_id')->fetchAll();
+    }
+
     public function produits_par_categorie(int $idCategorie): array
     {
         $stmt = $this->db->prepare("SELECT * FROM produit WHERE categorie_id = ?");

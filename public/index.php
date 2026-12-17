@@ -36,4 +36,17 @@ Flight::route('/categorie/@id:[0-9]+', function ($id) {
     $listeCategories = $modelCategorie->liste_categories();
     page('list', ['produits' => $produits] , $listeCategories[$id-1]['nom'] ?? 'Produits');
 });
+
+Flight::route('GET /admin/produits', function(){
+    $modelProduits = new produits(Flight::db());
+    $produits = $modelProduits->liste_produits();
+    Flight::render('admin/produits', ['produits' => $produits] );
+});
+
+Flight::route('GET /admin/produits/ajout', function(){
+    $modelCategorie = new categories(Flight::db());
+    $categories = $modelCategorie->liste_categories();
+    Flight::render('admin/ajout', ['categories' => $categories]);
+});
+
 Flight::start();
