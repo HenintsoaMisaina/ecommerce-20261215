@@ -18,4 +18,13 @@ class produits
         $stmt->execute([$idCategorie]);
         return $stmt->fetchAll();
     }
+
+    public function fiche_produit(int $idProduit): ?array
+    {
+        $stmt = $this->db->prepare("SELECT * FROM produit WHERE id = ?");
+        $stmt->execute([$idProduit]);
+        $produit = $stmt->fetch();
+
+        return $produit ?: null;
+    }
 }
