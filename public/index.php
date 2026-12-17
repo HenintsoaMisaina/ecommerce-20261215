@@ -3,8 +3,10 @@ ini_set('display_errors', '1');
 error_reporting(E_ALL);
 
 use app\models\categories;
+use app\models\produits;
 // public/index.php
 require __DIR__ . '/../vendor/autoload.php';
+Flight::set('flight.handle_errors', false);
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 Flight::register('db', 'PDO', ['sqlite:' . __DIR__ . '/../data/shop.db'], function ($pdo) {
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);

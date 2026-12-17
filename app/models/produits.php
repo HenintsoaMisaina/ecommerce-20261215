@@ -1,5 +1,8 @@
 <?php
 
+namespace app\models;
+
+use PDO;
 class produits
 {
     private PDO $db;
