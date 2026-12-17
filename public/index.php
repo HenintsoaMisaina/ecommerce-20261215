@@ -1,4 +1,8 @@
 <?php
+ini_set('display_errors', '1');
+error_reporting(E_ALL);
+
+use app\models\categories;
 // public/index.php
 require __DIR__ . '/../vendor/autoload.php';
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -10,7 +14,10 @@ Flight::register('db', 'PDO', ['sqlite:' . __DIR__ . '/../data/shop.db'], functi
 
 function page(string $vue, array $donnees , string $titre): void
 {
-    Flight::render('partials/header', [], 'header');
+    $modelCategorie = new categories(Flight::db());
+    $listeCategories = $modelCategorie->liste_categories();
+
+    Flight::render('partials/header', ['categories' =>  $listeCategories], 'header');
     Flight::render('partials/footer', [], 'footer');
     Flight::render($vue, $donnees, 'contenu');
     Flight::render('layout', ['titre' => $titre]);

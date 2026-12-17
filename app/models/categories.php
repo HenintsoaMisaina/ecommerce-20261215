@@ -15,7 +15,7 @@ class categories
 
     public function liste_categories(): array
     {
-        return $this->db->query('SELECT * FROM categories')->fetchAll();
+        return $this->db->query('SELECT * FROM categorie')->fetchAll();
     }
 
 }
