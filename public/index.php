@@ -32,6 +32,8 @@ Flight::route('/', function () {
 Flight::route('/categorie/@id:[0-9]+', function ($id) {
     $modelProduits = new produits(Flight::db());
     $produits = $modelProduits->produits_par_categorie($id);
-    page('list', ['produits' => $produits] , $produits[$id]['nom'] ?? 'Produits');
+    $modelCategorie = new categories(Flight::db());
+    $listeCategories = $modelCategorie->liste_categories();
+    page('list', ['produits' => $produits] , $listeCategories[$id-1]['nom'] ?? 'Produits');
 });
 Flight::start();
