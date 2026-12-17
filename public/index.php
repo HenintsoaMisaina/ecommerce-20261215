@@ -12,7 +12,7 @@ Flight::register('db', 'PDO', ['sqlite:' . __DIR__ . '/../data/shop.db'], functi
 });
 
 
-function page(string $vue, array $donnees , string $titre): void
+function page(string $vue, array $donnees, string $titre): void
 {
     $modelCategorie = new categories(Flight::db());
     $listeCategories = $modelCategorie->liste_categories();
@@ -25,5 +25,11 @@ function page(string $vue, array $donnees , string $titre): void
 
 Flight::route('/', function () {
     page('home', [], 'Accueil');
+});
+
+Flight::route('/categorie/@id:[0-9]+', function ($id) {
+    $modelProduits = new produits(Flight::db());
+    $produits = $modelProduits->produits_par_categorie($id);
+    page('list', ['produits' => $produits] , 'Produits');
 });
 Flight::start();
