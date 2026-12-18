@@ -14,7 +14,7 @@
             <div class="col-md-12">
                 <div class="mt-5">
                     <table class="table table-dark">
-                        <tr >
+                        <tr>
                             <th>ID</th>
                             <th>Nom</th>
                             <th>Prix</th>
@@ -25,7 +25,7 @@
                             <th>Nom Categorie</th>
                         </tr>
                         <?php foreach ($produits as $produit) { ?>
-                            <tr class="bg-white text-dark">
+                            <tr class="table table-white">
                                 <th><?= $produit["id"] ?></th>
                                 <th><?= $produit["nom"] ?></th>
                                 <th><?= $produit["prix"] ?></th>

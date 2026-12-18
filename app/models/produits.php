@@ -23,4 +23,9 @@ class produits
         $stmt->execute([$idCategorie]);
         return $stmt->fetchAll();
     }
+
+    public function save(String $nom , float $prix, String $description, int $note, String $photo , int $categorie_id): void {
+        $stmt = $this->db->prepare("INSERT INTO produit (nom, prix, description, note, photo, categorie_id) VALUES (? , ? , ? , ? , ? , ? ) ");
+        $stmt->execute([$nom , $prix, $description, $note, $photo , $categorie_id]);
+    }
 }
