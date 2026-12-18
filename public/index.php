@@ -19,22 +19,32 @@ function page(string $vue, array $donnees, string $titre): void
     $modelCategorie = new categories(Flight::db());
     $listeCategories = $modelCategorie->liste_categories();
 
-    Flight::render('partials/header', ['categories' =>  $listeCategories], 'header');
+    Flight::render('partials/header', ['categories' => $listeCategories], 'header');
     Flight::render('partials/footer', [], 'footer');
     Flight::render($vue, $donnees, 'contenu');
     Flight::render('layout', ['titre' => $titre]);
-};
+}
+;
 
 Flight::route('/', function () {
     page('home', [], 'Accueil');
 });
 
+Flight::route('/produit/@id:[0-9]+', function ($id) {
+
+    $modelProduit = new produits(Flight::db());
+    $produit = $modelProduit->fiche_produit($id);
+    if (!$produit) {
+        Flight::notFound();
+        return;
+    }
+    page('fiche', ['produit' => $produit], 'Fiche produit');
+});
+
 Flight::route('/categorie/@id:[0-9]+', function ($id) {
     $modelProduits = new produits(Flight::db());
     $produits = $modelProduits->produits_par_categorie($id);
-    $modelCategorie = new categories(Flight::db());
-    $listeCategories = $modelCategorie->liste_categories();
-    page('list', ['produits' => $produits], $listeCategories[$id - 1]['nom'] ?? 'Produits');
+    page('list', ['produits' => $produits], 'Produits');
 });
 
 Flight::route('GET /admin/produits', function () {

@@ -28,4 +28,12 @@ class produits
         $stmt = $this->db->prepare("INSERT INTO produit (nom, prix, description, note, photo, categorie_id) VALUES (? , ? , ? , ? , ? , ? ) ");
         $stmt->execute([$nom , $prix, $description, $note, $photo , $categorie_id]);
     }
+    public function fiche_produit(int $idProduit): ?array
+    {
+        $stmt = $this->db->prepare("SELECT * FROM produit WHERE id = ?");
+        $stmt->execute([$idProduit]);
+        $produit = $stmt->fetch();
+
+        return $produit ?: null;
+    }
 }
