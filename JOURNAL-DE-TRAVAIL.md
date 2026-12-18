@@ -57,6 +57,7 @@ Une entrée par séance de travail et par personne. Écrire l'entrée au moment 
 | 17/12/2026 | 22:50 | 23:30 |  HenintsoaMisaina| 2 | Création du table produits , fonction produits_par_catégorie , vue : list.php , model :produits.php  | schema.sql , index.php (pour route) | 5a7024c | OK |
 | 17/12/2026 | 23:10 | 00:10 | Walker Razafimandimby | 3 | fonction fiche produits , adaptation de la page single-product.html , fix bug chemin image | index.php  ,footeer , header, layout , models/produits.php  | 92da52e | OK |
 | 18/12/2026 | 00:20 | 09:00 | HenintsoaMisaina | 4 | création de tout le back office admin : list produtis , ajout produits , création de fonciton d'ajout | models/produits , index.php   | fdbee14 | OK |
+| 18/12/2026 | 09:10 | 12:45 | Walker Razafimandimby | 4 | ajout de la fonction d'update de produit, sans changement et réupload de photo de produit | admin/*, index.php | 23f738b | OK |
 ---
 
 ## 4. Journal des prompts (usage d'une IA)
