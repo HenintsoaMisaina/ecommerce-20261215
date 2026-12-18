@@ -23,18 +23,22 @@
                             <th>Photo</th>
                             <th>Id Categorie</th>
                             <th>Nom Categorie</th>
+                            <th>Modifier</th>
                         </tr>
                         <?php foreach ($produits as $produit) { ?>
-                            <tr class="table table-white">
-                                <th><?= $produit["id"] ?></th>
-                                <th><?= $produit["nom"] ?></th>
-                                <th><?= $produit["prix"] ?></th>
-                                <th><?= $produit["description"] ?></th>
-                                <th><?= $produit["note"] ?></th>
-                                <th><?= $produit["photo"] ?></th>
-                                <th><?= $produit["categorie_id"] ?></th>
-                                <th><?= $produit["nom_categorie"] ?></th>
-                            </tr>
+                            <?php foreach ($produits as $produit) { ?>
+                                <tr>
+                                    <td><?= $produit["id"] ?></td>
+                                    <td><?= htmlspecialchars($produit["nom"]) ?></td>
+                                    <td><?= $produit["prix"] ?></td>
+                                    <td><?= htmlspecialchars($produit["description"]) ?></td>
+                                    <td><?= $produit["note"] ?></td>
+                                    <td><?= htmlspecialchars($produit["photo"]) ?></td>
+                                    <td><?= $produit["categorie_id"] ?></td>
+                                    <td><?= htmlspecialchars($produit["nom_categorie"]) ?></td>
+                                    <td><a href="/admin/produits/<?= $produit["id"] ?>">Modifier</a></td>
+                                </tr>
+                            <?php } ?>
                         <?php } ?>
                     </table>
                 </div>

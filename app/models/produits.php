@@ -24,9 +24,10 @@ class produits
         return $stmt->fetchAll();
     }
 
-    public function save(String $nom , float $prix, String $description, int $note, String $photo , int $categorie_id): void {
+    public function save(string $nom, float $prix, string $description, int $note, string $photo, int $categorie_id): void
+    {
         $stmt = $this->db->prepare("INSERT INTO produit (nom, prix, description, note, photo, categorie_id) VALUES (? , ? , ? , ? , ? , ? ) ");
-        $stmt->execute([$nom , $prix, $description, $note, $photo , $categorie_id]);
+        $stmt->execute([$nom, $prix, $description, $note, $photo, $categorie_id]);
     }
     public function fiche_produit(int $idProduit): ?array
     {
@@ -35,5 +36,15 @@ class produits
         $produit = $stmt->fetch();
 
         return $produit ?: null;
+    }
+
+    public function update(int $id, string $nom, float $prix, string $description, int $note, string $photo, int $categorie_id): void
+    {
+        $stmt = $this->db->prepare(
+            "UPDATE produit
+         SET nom = ?, prix = ?, description = ?, note = ?, photo = ?, categorie_id = ?
+         WHERE id = ?"
+        );
+        $stmt->execute([$nom, $prix, $description, $note, $photo, $categorie_id, $id]);
     }
 }
