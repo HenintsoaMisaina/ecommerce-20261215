@@ -23,8 +23,7 @@ function page(string $vue, array $donnees, string $titre): void
     Flight::render('partials/footer', [], 'footer');
     Flight::render($vue, $donnees, 'contenu');
     Flight::render('layout', ['titre' => $titre]);
-}
-;
+};
 
 Flight::route('/', function () {
     page('home', [], 'Accueil');
@@ -61,15 +60,15 @@ Flight::route('GET /admin/produits/ajout', function () {
 
 Flight::route('POST /admin/produits/ajout', function () {
     $data = Flight::request()->data;
-    $nom = (String) $data->nom;
+    $nom = (string) $data->nom;
     $prix = (float) $data->prix;
-    $description = (String) $data->description;
+    $description = (string) $data->description;
     $note = (int) $data->note;
     $categorie = (int) $data->categorie;
-    $photo = (String) $data->photo;
+    $photo = (string) $data->photo;
     $modelProduit = new produits(Flight::db());
-    $modelProduit->save($nom, $prix, $description, $note , $categorie , $photo );
-    Flight::render ('admin/produits');
+    $modelProduit->save($nom, $prix, $description, $note, $photo, $categorie);
+    Flight::redirect('/admin/produits');
 });
 
 Flight::start();
